@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mortgage Shield MY — Advisor Protection & OPR Stress Planner</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              850: '#132238',
+              900: '#0B1526',
+              950: '#060D18',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #059669;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #0f172a;
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+      cursor: pointer;
+    }
+
+    /* Hide number input spinners for cleaner mobile/iPad UI */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Print / PDF Export Styling */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 12mm;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-full-width {
+        grid-column: span 12 / span 12 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .print-header-banner {
+        background: #0f172a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Advisor Branding Bar -->
+  <header class="bg-navy-900 text-white border-b border-slate-800 sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-950/50 shrink-0">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-base sm:text-lg tracking-tight text-white">Mortgage Shield <span class="text-emerald-400">MY</span></h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-emerald-300 border border-slate-700">
+              OPR / SBR Stress Engine
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">CI Recovery Buffer &amp; Reducing-Balance Death Protection Planner</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="toggleClientModeBtn" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span id="clientModeLabel">Presentation View</span>
+        </button>
+
+        <button id="resetDefaultsBtn" type="button" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition hidden md:inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Reset
+        </button>
+
+        <button id="printReportBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-navy-950 shadow-md shadow-emerald-950/30 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print / PDF Summary</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Banner (Replaces alert()) -->
+  <div id="toastBanner" class="fixed bottom-4 right-4 z-50 max-w-sm bg-navy-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+    <div id="toastIcon" class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </div>
+    <p id="toastMessage" class="text-xs sm:text-sm font-medium text-slate-100 leading-snug"></p>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: Advisor Face-to-Face Fact-Finding Inputs -->
+      <aside id="inputPanel" class="lg:col-span-5 space-y-5 no-print">
+
+        <!-- Section 1: Property & Client-Known Figures -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-navy-900 text-white text-xs font-bold flex items-center justify-center">1</span>
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">Property &amp; Installment Facts</h2>
+                <p class="text-xs text-slate-500">What the client knows off-hand</p>
+              </div>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">MYR (RM)</span>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Purchase Price -->
+            <div>
+              <label for="purchasePrice" class="block text-xs font-semibold text-slate-700 mb-1.5">Property Purchase Price (RM)</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm font-semibold">RM</span>
+                <input type="number" id="purchasePrice" value="600000" min="50000" step="10000"
+                  class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm font-semibold text-slate-900 transition" />
+              </div>
+            </div>
+
+            <!-- Down Payment (% or RM toggle) -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="downPaymentValue" class="text-xs font-semibold text-slate-700">Down Payment</label>
+                <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+                  <button type="button" id="dpModePct" class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition">% Percent</button>
+                  <button type="button" id="dpModeRm" class="px-2.5 py-0.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">RM Amount</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-12 gap-2.5 items-center">
+                <div class="col-span-7 relative">
+                  <span id="dpPrefix" class="hidden absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm font-semibold">RM</span>
+                  <input type="number" id="downPaymentValue" value="10" min="0" step="1"
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm font-semibold text-slate-900 transition" />
+                  <span id="dpSuffix" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 text-sm font-semibold">%</span>
+                </div>
+                <div class="col-span-5 bg-slate-100/90 rounded-xl px-3 py-2 border border-slate-200/80 text-right">
+                  <span class="block text-[10px] uppercase tracking-wider font-semibold text-slate-500">Initial Loan</span>
+                  <span id="computedInitialLoanLabel" class="text-xs sm:text-sm font-bold text-slate-900">RM 540,000</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Financed MRTA / Legal Fee Add-on -->
+            <div class="flex items-center justify-between pt-1">
+              <label for="financedAddon" class="text-xs font-medium text-slate-600">Financed MRTA / Legal Add-on (Optional)</label>
+              <div class="relative w-36">
+                <span class="absolute inset-y-0 left-0 pl-2.5 flex items-center text-slate-400 text-xs font-semibold">RM</span>
+                <input type="number" id="financedAddon" value="0" min="0" step="1000"
+                  class="w-full pl-9 pr-2.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 text-xs font-semibold text-slate-800 text-right" />
+              </div>
+            </div>
+
+            <!-- Current Monthly Installment -->
+            <div class="pt-1 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="monthlyInstallment" class="text-xs font-semibold text-slate-700">Current Monthly Installment (RM)</label>
+                <span id="installmentDiffBadge" class="text-[11px] font-medium text-slate-500">Matches ~3.90% p.a.</span>
+              </div>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-sm font-semibold">RM</span>
+                <input type="number" id="monthlyInstallment" value="2365" min="100" step="50"
+                  class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm font-bold text-slate-900 transition" />
+              </div>
+            </div>
+
+            <!-- Tenure & Years Paid -->
+            <div class="grid grid-cols-2 gap-3 pt-1">
+              <div>
+                <label for="originalTenure" class="block text-xs font-semibold text-slate-700 mb-1.5">Original Tenure (Yrs)</label>
+                <input type="number" id="originalTenure" value="35" min="5" max="40"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-emerald-500 text-sm font-semibold text-slate-900" />
+              </div>
+              <div>
+                <label for="yearsPaid" class="block text-xs font-semibold text-slate-700 mb-1.5">Years Already Paid</label>
+                <input type="number" id="yearsPaid" value="5" min="0" max="39"
+                  class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-emerald-500 text-sm font-semibold text-slate-900" />
+              </div>
+            </div>
+
+            <div class="bg-slate-900 text-white rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+              <span class="text-slate-300 font-medium">Remaining Loan Tenure:</span>
+              <span id="remainingTenureBadge" class="font-bold text-emerald-400 text-sm">30 Years (360 Months)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Malaysian SBR + Bank Spread & OPR Stress Test -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-navy-900 text-white text-xs font-bold flex items-center justify-center">2</span>
+              <div>
+                <h2 class="text-sm font-bold text-slate-900">SBR Rate &amp; Future OPR Stress</h2>
+                <p class="text-xs text-slate-500">BNM OPR / SBR 2.75% + Bank Spread</p>
+              </div>
+            </div>
+            <button type="button" id="autoSolveRateBtn"
+              class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition flex items-center gap-1"
+              title="Back-calculate exact bank spread from client's current monthly installment">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              Auto-Solve Rate
+            </button>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Base SBR & Spread -->
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="baseSbr" class="block text-xs font-semibold text-slate-700 mb-1">Current SBR / OPR (%)</label>
+                <div class="relative">
+                  <input type="number" id="baseSbr" value="2.75" min="1.0" max="6.0" step="0.25"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 text-sm font-semibold text-slate-900" />
+                  <span class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 text-xs font-semibold">%</span>
+                </div>
+              </div>
+              <div>
+                <label for="bankSpread" class="block text-xs font-semibold text-slate-700 mb-1">Bank Spread (%)</label>
+                <div class="relative">
+                  <input type="number" id="bankSpread" value="1.15" min="0.20" max="3.50" step="0.05"
+                    class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 text-sm font-semibold text-slate-900" />
+                  <span class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 text-xs font-semibold">%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Spread Slider & Presets -->
+            <div>
+              <div class="flex justify-between items-center text-xs mb-1.5">
+                <span class="text-slate-500">Typical MY Spread: +0.80% to +1.75%</span>
+                <span class="font-bold text-slate-900">Today's Effective Rate: <span id="currentEffectiveRateLabel" class="text-emerald-600">3.90%</span></span>
+              </div>
+              <input type="range" id="bankSpreadSlider" min="0.80" max="1.75" step="0.05" value="1.15" class="w-full" />
+              <div class="flex gap-1.5 mt-2">
+                <button type="button" data-spread="0.85" class="spread-preset flex-1 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Prime (+0.85%)</button>
+                <button type="button" data-spread="1.15" class="spread-preset flex-1 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Standard (+1.15%)</button>
+                <button type="button" data-spread="1.55" class="spread-preset flex-1 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Tier-2 (+1.55%)</button>
+              </div>
+            </div>
+
+            <!-- Future OPR Stress Sensitivity -->
+            <div class="pt-3 border-t border-slate-100">
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="oprStressSlider" class="text-xs font-semibold text-slate-700">Future OPR / SBR Stress Adjustment</label>
+                <span id="oprStressValueLabel" class="text-xs font-bold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">+0.50% (Proj: 4.40%)</span>
+              </div>
+              <input type="range" id="oprStressSlider" min="-0.50" max="1.50" step="0.25" value="0.50" class="w-full" />
+
+              <!-- 3 Scenario Quick Buttons -->
+              <div class="grid grid-cols-3 gap-1.5 mt-2.5">
+                <button type="button" data-stress="-0.50" class="opr-scenario-btn py-1.5 px-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition">
+                  <span class="block text-[10px] font-semibold text-slate-500">Easing OPR</span>
+                  <span class="block text-xs font-bold text-slate-800">-0.50%</span>
+                </button>
+                <button type="button" data-stress="0" class="opr-scenario-btn py-1.5 px-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition">
+                  <span class="block text-[10px] font-semibold text-slate-500">Current Base</span>
+                  <span class="block text-xs font-bold text-slate-800">0.00%</span>
+                </button>
+                <button type="button" data-stress="0.75" class="opr-scenario-btn py-1.5 px-2 rounded-xl border border-amber-300 bg-amber-50/70 hover:bg-amber-100/80 text-left transition">
+                  <span class="block text-[10px] font-semibold text-amber-700">OPR Hike Buffer</span>
+                  <span class="block text-xs font-bold text-amber-900">+0.75%</span>
+                </button>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-2 leading-relaxed">
+                Rising OPR slows principal reduction—increasing both the monthly installment buffer and remaining Death balance after Year <span class="ci-years-inline font-semibold text-slate-700">5</span>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Protection Strategy & Existing Policies -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5">
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="w-7 h-7 rounded-lg bg-navy-900 text-white text-xs font-bold flex items-center justify-center">3</span>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Protection Strategy &amp; Existing Cover</h2>
+              <p class="text-xs text-slate-500">Custom CI installment horizon &amp; gap analysis</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Custom CI Coverage Period -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="ciYearsSlider" class="text-xs font-semibold text-slate-700">CI Installment Coverage Buffer</label>
+                <span id="ciYearsLabel" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">5 Years (60 Months)</span>
+              </div>
+              <input type="range" id="ciYearsSlider" min="1" max="10" step="1" value="5" class="w-full" />
+              <div class="flex justify-between text-[10px] font-medium text-slate-400 mt-1">
+                <span>1 Yr</span>
+                <span>3 Yrs</span>
+                <span>5 Yrs (Rule of Thumb)</span>
+                <span>7 Yrs</span>
+                <span>10 Yrs</span>
+              </div>
+            </div>
+
+            <!-- Coverage Structure Mode -->
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Death Coverage Structure</label>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" id="modeAcceleratedBtn" class="p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50/60 text-left transition">
+                  <span class="block text-xs font-bold text-slate-900">Accelerated Plan</span>
+                  <span class="block text-[11px] text-slate-600 mt-0.5">Death covers balance after Year <span class="ci-years-inline">5</span></span>
+                </button>
+                <button type="button" id="modeStandaloneBtn" class="p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-slate-100 text-left transition">
+                  <span class="block text-xs font-bold text-slate-900">Standalone / Full</span>
+                  <span class="block text-[11px] text-slate-600 mt-0.5">Death covers 100% current balance</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Existing Coverage Inputs -->
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-slate-100">
+              <div>
+                <label for="existingDeathCover" class="block text-xs font-semibold text-slate-700 mb-1">Existing MRTA / Life (RM)</label>
+                <input type="number" id="existingDeathCover" value="0" min="0" step="10000"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-emerald-500 text-xs sm:text-sm font-semibold text-slate-900" />
+              </div>
+              <div>
+                <label for="existingCiCover" class="block text-xs font-semibold text-slate-700 mb-1">Existing CI Cover (RM)</label>
+                <input type="number" id="existingCiCover" value="0" min="0" step="10000"
+                  class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-emerald-500 text-xs sm:text-sm font-semibold text-slate-900" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Client & Advisor Details (Optional Branding) -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5">
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-7 h-7 rounded-lg bg-navy-900 text-white text-xs font-bold flex items-center justify-center">4</span>
+            <div>
+              <h2 class="text-sm font-bold text-slate-900">Report Personalisation</h2>
+              <p class="text-xs text-slate-500">Appears on presentation header &amp; PDF export</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="clientName" class="block text-xs font-semibold text-slate-700 mb-1">Client Name</label>
+              <input type="text" id="clientName" placeholder="e.g. Ahmad & Sarah"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-emerald-500 text-xs font-medium text-slate-900" />
+            </div>
+            <div>
+              <label for="propertyLabel" class="block text-xs font-semibold text-slate-700 mb-1">Property Label</label>
+              <input type="text" id="propertyLabel" value="Primary Residence"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-emerald-500 text-xs font-medium text-slate-900" />
+            </div>
+            <div>
+              <label for="agentName" class="block text-xs font-semibold text-slate-700 mb-1">Advisor Name</label>
+              <input type="text" id="agentName" placeholder="Your Name"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-emerald-500 text-xs font-medium text-slate-900" />
+            </div>
+            <div>
+              <label for="agencyName" class="block text-xs font-semibold text-slate-700 mb-1">Agency / Firm</label>
+              <input type="text" id="agencyName" placeholder="e.g. DU Life Group"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-slate-50/60 focus:bg-white focus:border-emerald-500 text-xs font-medium text-slate-900" />
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- RIGHT COLUMN: Client Presentation Dashboard & Visualisation -->
+      <div id="presentationPanel" class="lg:col-span-7 space-y-5 print-full-width">
+
+        <!-- Executive Report Header Card -->
+        <div class="bg-navy-900 text-white rounded-2xl p-5 sm:p-6 shadow-md print-header-banner">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2 print-badge">
+                Mortgage Protection Blueprint
+              </span>
+              <h2 class="text-lg sm:text-xl font-bold tracking-tight text-white">
+                Prepared for <span id="displayClientName" class="text-emerald-300">Valued Homeowner</span>
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+                Property: <span id="displayPropertyLabel" class="font-semibold text-white">Primary Residence</span>
+                <span class="mx-2 text-slate-600">•</span>
+                Remaining Tenure: <span id="displayRemainingTenure" class="font-semibold text-white">30 Years</span>
+              </p>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="block text-[11px] uppercase tracking-wider text-slate-400">Prepared By</span>
+              <span id="displayAgentName" class="block text-sm font-bold text-white">Wealth &amp; Risk Advisor</span>
+              <span id="displayAgencyName" class="block text-xs text-slate-400">Private Wealth Advisory</span>
+              <span id="displayReportDate" class="block text-[11px] text-slate-500 mt-1"></span>
+            </div>
+          </div>
+
+          <!-- Quick Assumptions Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 text-xs">
+            <div>
+              <span class="block text-slate-400">Purchase Price</span>
+              <span id="summaryPurchasePrice" class="font-bold text-white text-sm">RM 600,000</span>
+            </div>
+            <div>
+              <span class="block text-slate-400">Initial Loan</span>
+              <span id="summaryInitialLoan" class="font-bold text-white text-sm">RM 540,000</span>
+            </div>
+            <div>
+              <span class="block text-slate-400">Current Rate (SBR+Spread)</span>
+              <span id="summaryCurrentRate" class="font-bold text-emerald-300 text-sm">3.90% p.a.</span>
+            </div>
+            <div>
+              <span class="block text-slate-400">OPR Stress Rate</span>
+              <span id="summaryStressedRate" class="font-bold text-amber-300 text-sm">4.40% p.a. (+0.50%)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Summary Cards (3 Core Pillars) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- KPI 1: Current Estimated Balance -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/90 print-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Today's Loan Balance</span>
+                <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                  </svg>
+                </span>
+              </div>
+              <div id="kpiCurrentBalance" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">RM 493,120</div>
+              <p id="kpiPrincipalPaidNote" class="text-xs text-slate-500 mt-1">~8.7% principal repaid over 5 yrs</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs">
+              <span class="text-slate-500">Stressed Monthly:</span>
+              <span id="kpiStressedInstallment" class="font-bold text-slate-800">RM 2,512 / mo</span>
+            </div>
+          </div>
+
+          <!-- KPI 2: Critical Illness (CI) Recovery Buffer -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border-2 border-emerald-500/80 print-card flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-0 right-0 px-2.5 py-0.5 bg-emerald-500 text-white text-[10px] font-bold uppercase tracking-wider rounded-bl-xl print-badge">
+              Phase 1: CI Buffer
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">CI Protection Need</span>
+              <div id="kpiCiTarget" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">RM 150,720</div>
+              <p id="kpiCiFormulaNote" class="text-xs text-slate-600 mt-1">5 yrs (60 mos) × RM 2,512/mo</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-emerald-100 flex items-center justify-between text-xs">
+              <span class="font-medium text-slate-600">Net CI Shortfall:</span>
+              <span id="kpiCiGap" class="font-extrabold text-emerald-700">RM 150,720</span>
+            </div>
+          </div>
+
+          <!-- KPI 3: Death / TPD Balance Protection -->
+          <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border-2 border-indigo-500/80 print-card flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute top-0 right-0 px-2.5 py-0.5 bg-indigo-600 text-white text-[10px] font-bold uppercase tracking-wider rounded-bl-xl print-badge">
+              Phase 2: Death Cover
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-indigo-700 uppercase tracking-wider">Death / TPD Need</span>
+              <div id="kpiDeathTarget" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">RM 447,890</div>
+              <p id="kpiDeathFormulaNote" class="text-xs text-slate-600 mt-1">Projected balance after Year 5</p>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-indigo-100 flex items-center justify-between text-xs">
+              <span class="font-medium text-slate-600">Net Death Shortfall:</span>
+              <span id="kpiDeathGap" class="font-extrabold text-indigo-700">RM 447,890</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Strategy Explanation Callout -->
+        <div class="bg-gradient-to-r from-emerald-50 via-teal-50/60 to-indigo-50/70 rounded-2xl p-4 border border-emerald-200/80 print-card">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5 print-badge">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed" id="strategyNarrative">
+              If a Critical Illness strikes today, <strong class="text-emerald-800">RM 150,720</strong> covers <strong>5 years</strong> of monthly mortgage installments so you can focus on recovery without losing your home. Should Death occur after Year 5, the remaining <strong class="text-indigo-800">RM 447,890</strong> loan balance (stress-tested at <strong>4.40% p.a.</strong>) is fully settled for your family.
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Amortization & Protection Timeline Chart -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">Mortgage Balance &amp; Protection Handoff Timeline</h3>
+              <p class="text-xs text-slate-500">Comparing Base Rate vs. OPR Stress-Tested Trajectory across remaining <span id="chartRemainingYearsText">30</span> years</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-[11px] font-semibold">
+              <span class="inline-flex items-center gap-1.5 text-emerald-700">
+                <span class="w-3 h-3 rounded-sm bg-emerald-500/25 border border-emerald-500 inline-block"></span>
+                CI Installment Zone (Yrs 0–<span class="ci-years-inline">5</span>)
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-indigo-700">
+                <span class="w-3 h-0.5 bg-indigo-600 inline-block"></span>
+                Stressed Balance
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-slate-500">
+                <span class="w-3 h-0.5 border-t-2 border-dashed border-slate-400 inline-block"></span>
+                Base Balance
+              </span>
+            </div>
+          </div>
+
+          <!-- Responsive SVG Chart Container -->
+          <div class="w-full overflow-hidden">
+            <svg id="timelineChart" viewBox="0 0 720 300" class="w-full h-auto select-none" role="img" aria-label="Mortgage Amortization and Protection Chart"></svg>
+          </div>
+        </section>
+
+        <!-- Milestone Projection Schedule Table -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden print-card">
+          <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">Key Protection Milestones</h3>
+              <p class="text-xs text-slate-500">Projected reducing balance &amp; coverage sufficiency under OPR stress rate (<span id="tableStressRateLabel">4.40%</span>)</p>
+            </div>
+            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700">
+              Handoff at Year <span class="ci-years-inline">5</span>
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                  <th class="py-3 px-4">Timeline</th>
+                  <th class="py-3 px-4 text-right">Base Balance</th>
+                  <th class="py-3 px-4 text-right">OPR Stressed Balance</th>
+                  <th class="py-3 px-4 text-right">OPR Buffer Impact</th>
+                  <th class="py-3 px-4">Protection Phase</th>
+                </tr>
+              </thead>
+              <tbody id="milestoneTableBody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                <!-- Populated dynamically via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Footer Disclaimer -->
+        <footer class="text-[11px] text-slate-400 leading-relaxed px-1 pb-4">
+          <strong>Advisor Illustration Note:</strong> Figures are projected using standard monthly reducing-balance mortgage amortization for financial planning purposes. Malaysia Standardised Base Rate (SBR) tracks Bank Negara Malaysia's Overnight Policy Rate (OPR); actual bank installments and remaining balances vary based on daily rest interest calculations, prepayments, and future OPR revisions.
+        </footer>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Application State
+      const state = {
+        purchasePrice: 600000,
+        downPaymentMode: 'pct', // 'pct' | 'rm'
+        downPaymentValue: 10,
+        financedAddon: 0,
+        monthlyInstallment: 2365,
+        originalTenure: 35,
+        yearsPaid: 5,
+        baseSbr: 2.75,
+        bankSpread: 1.15,
+        oprStress: 0.50,
+        ciYears: 5,
+        coverageMode: 'accelerated', // 'accelerated' | 'standalone'
+        existingDeathCover: 0,
+        existingCiCover: 0,
+        clientName: '',
+        propertyLabel: 'Primary Residence',
+        agentName: '',
+        agencyName: '',
+        clientPresentationOnly: false
+      };
+
+      // DOM References
+      const els = {
+        purchasePrice: document.getElementById('purchasePrice'),
+        dpModePct: document.getElementById('dpModePct'),
+        dpModeRm: document.getElementById('dpModeRm'),
+        dpPrefix: document.getElementById('dpPrefix'),
+        dpSuffix: document.getElementById('dpSuffix'),
+        downPaymentValue: document.getElementById('downPaymentValue'),
+        computedInitialLoanLabel: document.getElementById('computedInitialLoanLabel'),
+        financedAddon: document.getElementById('financedAddon'),
+        monthlyInstallment: document.getElementById('monthlyInstallment'),
+        installmentDiffBadge: document.getElementById('installmentDiffBadge'),
+        originalTenure: document.getElementById('originalTenure'),
+        yearsPaid: document.getElementById('yearsPaid'),
+        remainingTenureBadge: document.getElementById('remainingTenureBadge'),
+
+        baseSbr: document.getElementById('baseSbr'),
+        bankSpread: document.getElementById('bankSpread'),
+        bankSpreadSlider: document.getElementById('bankSpreadSlider'),
+        currentEffectiveRateLabel: document.getElementById('currentEffectiveRateLabel'),
+        autoSolveRateBtn: document.getElementById('autoSolveRateBtn'),
+        oprStressSlider: document.getElementById('oprStressSlider'),
+        oprStressValueLabel: document.getElementById('oprStressValueLabel'),
+
+        ciYearsSlider: document.getElementById('ciYearsSlider'),
+        ciYearsLabel: document.getElementById('ciYearsLabel'),
+        modeAcceleratedBtn: document.getElementById('modeAcceleratedBtn'),
+        modeStandaloneBtn: document.getElementById('modeStandaloneBtn'),
+        existingDeathCover: document.getElementById('existingDeathCover'),
+        existingCiCover: document.getElementById('existingCiCover'),
+
+        clientName: document.getElementById('clientName'),
+        propertyLabel: document.getElementById('propertyLabel'),
+        agentName: document.getElementById('agentName'),
+        agencyName: document.getElementById('agencyName'),
+
+        // Outputs
+        displayClientName: document.getElementById('displayClientName'),
+        displayPropertyLabel: document.getElementById('displayPropertyLabel'),
+        displayRemainingTenure: document.getElementById('displayRemainingTenure'),
+        displayAgentName: document.getElementById('displayAgentName'),
+        displayAgencyName: document.getElementById('displayAgencyName'),
+        displayReportDate: document.getElementById('displayReportDate'),
+
+        summaryPurchasePrice: document.getElementById('summaryPurchasePrice'),
+        summaryInitialLoan: document.getElementById('summaryInitialLoan'),
+        summaryCurrentRate: document.getElementById('summaryCurrentRate'),
+        summaryStressedRate: document.getElementById('summaryStressedRate'),
+
+        kpiCurrentBalance: document.getElementById('kpiCurrentBalance'),
+        kpiPrincipalPaidNote: document.getElementById('kpiPrincipalPaidNote'),
+        kpiStressedInstallment: document.getElementById('kpiStressedInstallment'),
+        kpiCiTarget: document.getElementById('kpiCiTarget'),
+        kpiCiFormulaNote: document.getElementById('kpiCiFormulaNote'),
+        kpiCiGap: document.getElementById('kpiCiGap'),
+        kpiDeathTarget: document.getElementById('kpiDeathTarget'),
+        kpiDeathFormulaNote: document.getElementById('kpiDeathFormulaNote'),
+        kpiDeathGap: document.getElementById('kpiDeathGap'),
+        strategyNarrative: document.getElementById('strategyNarrative'),
+
+        chartRemainingYearsText: document.getElementById('chartRemainingYearsText'),
+        timelineChart: document.getElementById('timelineChart'),
+        tableStressRateLabel: document.getElementById('tableStressRateLabel'),
+        milestoneTableBody: document.getElementById('milestoneTableBody'),
+
+        // Controls
+        toggleClientModeBtn: document.getElementById('toggleClientModeBtn'),
+        clientModeLabel: document.getElementById('clientModeLabel'),
+        inputPanel: document.getElementById('inputPanel'),
+        presentationPanel: document.getElementById('presentationPanel'),
+        resetDefaultsBtn: document.getElementById('resetDefaultsBtn'),
+        printReportBtn: document.getElementById('printReportBtn'),
+        toastBanner: document.getElementById('toastBanner'),
+        toastMessage: document.getElementById('toastMessage')
+      };
+
+      // Formatting Helpers
+      function formatRM(val) {
+        const num = Math.max(0, Math.round(Number(val) || 0));
+        return 'RM ' + num.toLocaleString('en-MY');
+      }
+
+      function formatSignedRM(val) {
+        const num = Math.round(Number(val) || 0);
+        if (num === 0) return 'RM 0';
+        return (num > 0 ? '+RM ' : '-RM ') + Math.abs(num).toLocaleString('en-MY');
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toastMessage.textContent = msg;
+        els.toastBanner.classList.remove('translate-y-24', 'opacity-0');
+        els.toastBanner.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toastBanner.classList.remove('translate-y-0', 'opacity-100');
+          els.toastBanner.classList.add('translate-y-24', 'opacity-0');
+        }, 3500);
+      }
+
+      // Core Financial Mathematics (Reducing-Balance Mortgage)
+      function calcMonthlyInstallment(principal, annualRatePct, totalMonths) {
+        if (principal <= 0 || totalMonths <= 0) return 0;
+        const r = (annualRatePct / 100) / 12;
+        if (r <= 0.0000001) return principal / totalMonths;
+        const factor = Math.pow(1 + r, totalMonths);
+        return principal * (r * factor) / (factor - 1);
+      }
+
+      function calcRemainingBalance(principal, annualRatePct, totalMonths, elapsedMonths) {
+        if (principal <= 0 || totalMonths <= 0) return 0;
+        if (elapsedMonths <= 0) return principal;
+        if (elapsedMonths >= totalMonths) return 0;
+        const r = (annualRatePct / 100) / 12;
+        if (r <= 0.0000001) {
+          return principal * (1 - elapsedMonths / totalMonths);
+        }
+        const factorN = Math.pow(1 + r, totalMonths);
+        const factorP = Math.pow(1 + r, elapsedMonths);
+        return principal * (factorN - factorP) / (factorN - 1);
+      }
+
+      // Numerical Bisection Solver for Implied Annual Interest Rate from Installment
+      function solveAnnualRateFromInstallment(principal, totalMonths, targetInstallment) {
+        if (principal <= 0 || totalMonths <= 0 || targetInstallment <= 0) return null;
+        const zeroRateInstallment = principal / totalMonths;
+        if (targetInstallment <= zeroRateInstallment) return 0.5;
+
+        let low = 0.1;
+        let high = 20.0;
+        for (let i = 0; i < 60; i++) {
+          const mid = (low + high) / 2;
+          const pmt = calcMonthlyInstallment(principal, mid, totalMonths);
+          if (pmt < targetInstallment) {
+            low = mid;
+          } else {
+            high = mid;
+          }
+        }
+        return (low + high) / 2;
+      }
+
+      // Compute Full Projection Model
+      function computeModel() {
+        const price = Math.max(0, Number(state.purchasePrice) || 0);
+        let downPaymentRM = 0;
+        if (state.downPaymentMode === 'pct') {
+          const pct = Math.min(100, Math.max(0, Number(state.downPaymentValue) || 0));
+          downPaymentRM = price * (pct / 100);
+        } else {
+          downPaymentRM = Math.min(price, Math.max(0, Number(state.downPaymentValue) || 0));
+        }
+
+        const addon = Math.max(0, Number(state.financedAddon) || 0);
+        const initialLoan = Math.max(0, price - downPaymentRM + addon);
+
+        const origYears = Math.min(40, Math.max(1, Math.round(Number(state.originalTenure) || 35)));
+        const paidYears = Math.min(origYears - 1, Math.max(0, Math.round(Number(state.yearsPaid) || 0)));
+        const remainingYears = Math.max(1, origYears - paidYears);
+
+        const totalMonths = origYears * 12;
+        const elapsedMonths = paidYears * 12;
+        const remainingMonths = remainingYears * 12;
+
+        const baseSbr = Math.max(0, Number(state.baseSbr) || 0);
+        const bankSpread = Math.max(0, Number(state.bankSpread) || 0);
+        const currentRate = baseSbr + bankSpread;
+        const stressedRate = Math.max(0.25, currentRate + (Number(state.oprStress) || 0));
+
+        // Theoretical installment at current rate vs client's stated installment
+        const theoreticalCurrentInstallment = calcMonthlyInstallment(initialLoan, currentRate, totalMonths);
+        const clientStatedInstallment = Math.max(0, Number(state.monthlyInstallment) || theoreticalCurrentInstallment);
+
+        // Current Estimated Loan Balance today (using current rate)
+        const currentBalance = calcRemainingBalance(initialLoan, currentRate, totalMonths, elapsedMonths);
+
+        // Re-amortize remaining balance over remaining tenure at stressed rate for future OPR shock
+        const stressedMonthlyInstallment = calcMonthlyInstallment(currentBalance, stressedRate, remainingMonths);
+        const baseFutureMonthlyInstallment = calcMonthlyInstallment(currentBalance, currentRate, remainingMonths);
+
+        // Cap CI years at remaining tenure
+        const effectiveCiYears = Math.min(remainingYears, Math.max(1, Math.round(Number(state.ciYears) || 5)));
+        const ciMonths = effectiveCiYears * 12;
+
+        // CI Protection Target = CI Months * Stressed Monthly Installment
+        const ciTarget = stressedMonthlyInstallment * ciMonths;
+
+        // Projected Loan Balance at Year X (end of CI recovery period)
+        const balanceAfterCiStressed = calcRemainingBalance(currentBalance, stressedRate, remainingMonths, ciMonths);
+        const balanceAfterCiBase = calcRemainingBalance(currentBalance, currentRate, remainingMonths, ciMonths);
+
+        // Death Coverage Target based on Accelerated vs Standalone mode
+        const deathTarget = state.coverageMode === 'accelerated'
+          ? balanceAfterCiStressed
+          : currentBalance;
+
+        const existingDeath = Math.max(0, Number(state.existingDeathCover) || 0);
+        const existingCi = Math.max(0, Number(state.existingCiCover) || 0);
+
+        const netCiGap = Math.max(0, ciTarget - existingCi);
+        const netDeathGap = Math.max(0, deathTarget - existingDeath);
+
+        // Build Year-by-Year Curve from Year 0 (Today) to remainingYears
+        const schedule = [];
+        for (let yr = 0; yr <= remainingYears; yr++) {
+          const m = yr * 12;
+          const balBase = calcRemainingBalance(currentBalance, currentRate, remainingMonths, m);
+          const balStress = calcRemainingBalance(currentBalance, stressedRate, remainingMonths, m);
+          schedule.push({
+            year: yr,
+            balBase,
+            balStress,
+            diff: balStress - balBase
+          });
+        }
+
+        return {
+          price,
+          downPaymentRM,
+          initialLoan,
+          origYears,
+          paidYears,
+          remainingYears,
+          remainingMonths,
+          currentRate,
+          stressedRate,
+          theoreticalCurrentInstallment,
+          clientStatedInstallment,
+          currentBalance,
+          stressedMonthlyInstallment,
+          baseFutureMonthlyInstallment,
+          effectiveCiYears,
+          ciMonths,
+          ciTarget,
+          balanceAfterCiStressed,
+          balanceAfterCiBase,
+          deathTarget,
+          existingDeath,
+          existingCi,
+          netCiGap,
+          netDeathGap,
+          schedule
+        };
+      }
+
+      // Render Interactive SVG Chart
+      function renderTimelineChart(model) {
+        const svg = els.timelineChart;
+        const W = 720;
+        const H = 300;
+        const pad = { top: 24, right: 28, bottom: 42, left: 74 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const maxY = Math.max(100000, model.currentBalance * 1.08);
+        const maxX = Math.max(1, model.remainingYears);
+
+        const xScale = (yr) => pad.left + (yr / maxX) * plotW;
+        const yScale = (val) => pad.top + plotH - (Math.max(0, val) / maxY) * plotH;
+
+        let html = '';
+
+        // 1. Horizontal Gridlines & Y-Axis Labels (4 steps)
+        const ySteps = 4;
+        for (let i = 0; i <= ySteps; i++) {
+          const val = (maxY / ySteps) * i;
+          const y = yScale(val);
+          html += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1" />`;
+          const labelText = val >= 1000000
+            ? 'RM ' + (val / 1000000).toFixed(2) + 'M'
+            : 'RM ' + Math.round(val / 1000) + 'k';
+          html += `<text x="${pad.left - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="11" font-weight="500">${labelText}</text>`;
+        }
+
+        // 2. Highlighted CI Installment Recovery Zone (Year 0 to effectiveCiYears)
+        const x0 = xScale(0);
+        const xCi = xScale(model.effectiveCiYears);
+        const ciZoneWidth = Math.max(2, xCi - x0);
+        html += `
+          <rect x="${x0.toFixed(1)}" y="${pad.top}" width="${ciZoneWidth.toFixed(1)}" height="${plotH}" fill="#10b981" fill-opacity="0.11" />
+          <line x1="${xCi.toFixed(1)}" y1="${pad.top}" x2="${xCi.toFixed(1)}" y2="${pad.top + plotH}" stroke="#059669" stroke-width="1.5" stroke-dasharray="4 3" />
+        `;
+
+        // Label inside or above CI Zone
+        const badgeX = Math.min(W - pad.right - 95, Math.max(pad.left + 6, x0 + ciZoneWidth / 2 - 48));
+        html += `
+          <rect x="${badgeX.toFixed(1)}" y="${pad.top + 6}" width="96" height="20" rx="6" fill="#059669" />
+          <text x="${(badgeX + 48).toFixed(1)}" y="${pad.top + 19}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">CI Buffer (${model.effectiveCiYears} Yrs)</text>
+        `;
+
+        // 3. Build SVG Paths for Base Balance (dashed) and Stressed Balance (solid indigo + area fill)
+        let stressedPath = '';
+        let stressedArea = `M ${xScale(0).toFixed(1)} ${yScale(0).toFixed(1)} `;
+        let basePath = '';
+
+        model.schedule.forEach((pt, idx) => {
+          const px = xScale(pt.year).toFixed(1);
+          const pyStress = yScale(pt.balStress).toFixed(1);
+          const pyBase = yScale(pt.balBase).toFixed(1);
+
+          stressedPath += (idx === 0 ? `M ${px} ${pyStress}` : ` L ${px} ${pyStress}`);
+          stressedArea += `L ${px} ${pyStress} `;
+          basePath += (idx === 0 ? `M ${px} ${pyBase}` : ` L ${px} ${pyBase}`);
+        });
+
+        stressedArea += `L ${xScale(maxX).toFixed(1)} ${yScale(0).toFixed(1)} Z`;
+
+        html += `
+          <defs>
+            <linearGradient id="stressGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.18" />
+              <stop offset="100%" stop-color="#4f46e5" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+          <path d="${stressedArea}" fill="url(#stressGrad)" />
+          <path d="${basePath}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5 4" />
+          <path d="${stressedPath}" fill="none" stroke="#4f46e5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        `;
+
+        // 4. Handoff Point Marker at Year X (CI -> Death Transition)
+        const handoffBal = state.coverageMode === 'accelerated'
+          ? model.balanceAfterCiStressed
+          : model.currentBalance;
+        const hx = xScale(model.effectiveCiYears);
+        const hy = yScale(handoffBal);
+
+        html += `
+          <circle cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" r="6" fill="#4f46e5" stroke="#ffffff" stroke-width="2.5" />
+        `;
+
+        // Callout pill for Death Handoff Point
+        const pillW = 148;
+        const pillH = 34;
+        const pillX = Math.min(W - pad.right - pillW, hx + 10);
+        const pillY = Math.max(pad.top + 28, Math.min(pad.top + plotH - pillH - 6, hy - 18));
+
+        html += `
+          <g>
+            <rect x="${pillX.toFixed(1)}" y="${pillY.toFixed(1)}" width="${pillW}" height="${pillH}" rx="8" fill="#1e1b4b" />
+            <text x="${(pillX + 10).toFixed(1)}" y="${(pillY + 13).toFixed(1)}" fill="#a5b4fc" font-size="9.5" font-weight="600">
+              ${state.coverageMode === 'accelerated' ? `Death Cover @ Yr ${model.effectiveCiYears}` : 'Full Death Cover'}
+            </text>
+            <text x="${(pillX + 10).toFixed(1)}" y="${(pillY + 26).toFixed(1)}" fill="#ffffff" font-size="11" font-weight="700">
+              ${formatRM(handoffBal)}
+            </text>
+          </g>
+        `;
+
+        // 5. X-Axis Year Labels
+        const stepYr = maxX <= 10 ? 1 : maxX <= 20 ? 2 : 5;
+        for (let yr = 0; yr <= maxX; yr += stepYr) {
+          const x = xScale(yr);
+          html += `
+            <line x1="${x.toFixed(1)}" y1="${pad.top + plotH}" x2="${x.toFixed(1)}" y2="${pad.top + plotH + 5}" stroke="#94a3b8" stroke-width="1" />
+            <text x="${x.toFixed(1)}" y="${pad.top + plotH + 19}" text-anchor="middle" fill="#64748b" font-size="11" font-weight="500">${yr === 0 ? 'Today' : 'Yr ' + yr}</text>
+          `;
+        }
+        // Ensure Final Year is labeled if not hit by step
+        if (maxX % stepYr !== 0) {
+          const xEnd = xScale(maxX);
+          html += `<text x="${xEnd.toFixed(1)}" y="${pad.top + plotH + 19}" text-anchor="middle" fill="#64748b" font-size="11" font-weight="500">Yr ${maxX}</text>`;
+        }
+
+        svg.innerHTML = html;
+      }
+
+      // Render Milestone Table
+      function renderMilestoneTable(model) {
+        const candidateYears = new Set([
+          0,
+          1,
+          model.effectiveCiYears,
+          Math.min(model.remainingYears, 10),
+          Math.min(model.remainingYears, 15),
+          Math.min(model.remainingYears, 20),
+          model.remainingYears
+        ]);
+
+        const sortedYears = Array.from(candidateYears).sort((a, b) => a - b);
+        let rowsHtml = '';
+
+        sortedYears.forEach((yr) => {
+          const pt = model.schedule[yr] || { year: yr, balBase: 0, balStress: 0, diff: 0 };
+          const isHandoff = yr === model.effectiveCiYears;
+          const isInCiZone = yr < model.effectiveCiYears;
+
+          let phaseBadge = '';
+          if (yr === 0) {
+            phaseBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-100 text-emerald-800">CI Recovery Starts</span>`;
+          } else if (isHandoff) {
+            phaseBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-100 text-indigo-800">CI Ends → Death Handoff</span>`;
+          } else if (isInCiZone) {
+            phaseBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-emerald-50 text-emerald-700">Covered by CI Buffer</span>`;
+          } else if (yr === model.remainingYears) {
+            phaseBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700">Loan Fully Settled</span>`;
+          } else {
+            phaseBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-indigo-50 text-indigo-700">Death / TPD Zone</span>`;
+          }
+
+          rowsHtml += `
+            <tr class="${isHandoff ? 'bg-indigo-50/60 font-semibold' : 'hover:bg-slate-50/80'} transition">
+              <td class="py-3 px-4 text-slate-900 whitespace-nowrap">
+                ${yr === 0 ? 'Today (Year 0)' : `Year ${yr}`}
+                ${isHandoff ? '<span class="ml-1.5 text-[10px] uppercase tracking-wider text-indigo-600 font-bold">★ Target</span>' : ''}
+              </td>
+              <td class="py-3 px-4 text-right text-slate-600 whitespace-nowrap">${formatRM(pt.balBase)}</td>
+              <td class="py-3 px-4 text-right font-bold text-slate-900 whitespace-nowrap">${formatRM(pt.balStress)}</td>
+              <td class="py-3 px-4 text-right text-xs font-semibold ${pt.diff > 0 ? 'text-amber-700' : pt.diff < 0 ? 'text-emerald-700' : 'text-slate-400'} whitespace-nowrap">
+                ${formatSignedRM(pt.diff)}
+              </td>
+              <td class="py-3 px-4 whitespace-nowrap">${phaseBadge}</td>
+            </tr>
+          `;
+        });
+
+        els.milestoneTableBody.innerHTML = rowsHtml;
+      }
+
+      // Master UI Refresh
+      function updateUI() {
+        const model = computeModel();
+
+        // Sync CI Slider Max with remaining tenure
+        const maxCi = Math.min(15, Math.max(1, model.remainingYears));
+        els.ciYearsSlider.max = maxCi;
+        if (state.ciYears > maxCi) {
+          state.ciYears = maxCi;
+          els.ciYearsSlider.value = maxCi;
+        }
+
+        // Update Left Panel Computed Badges
+        els.computedInitialLoanLabel.textContent = formatRM(model.initialLoan);
+        els.remainingTenureBadge.textContent = `${model.remainingYears} Years (${model.remainingMonths} Mos)`;
+
+        const instDiff = model.clientStatedInstallment - model.theoreticalCurrentInstallment;
+        if (Math.abs(instDiff) <= 15) {
+          els.installmentDiffBadge.textContent = `Matches ${model.currentRate.toFixed(2)}% p.a.`;
+          els.installmentDiffBadge.className = 'text-[11px] font-semibold text-emerald-600';
+        } else {
+          els.installmentDiffBadge.textContent = `Rate-implied: ${formatRM(model.theoreticalCurrentInstallment)}/mo`;
+          els.installmentDiffBadge.className = 'text-[11px] font-medium text-amber-600';
+        }
+
+        els.currentEffectiveRateLabel.textContent = `${model.currentRate.toFixed(2)}%`;
+        const stressSign = state.oprStress > 0 ? '+' : '';
+        els.oprStressValueLabel.textContent = `${stressSign}${Number(state.oprStress).toFixed(2)}% (Proj: ${model.stressedRate.toFixed(2)}%)`;
+
+        els.ciYearsLabel.textContent = `${model.effectiveCiYears} ${model.effectiveCiYears === 1 ? 'Year' : 'Years'} (${model.ciMonths} Months)`;
+        document.querySelectorAll('.ci-years-inline').forEach(el => {
+          el.textContent = model.effectiveCiYears;
+        });
+
+        // Update Branding & Header
+        els.displayClientName.textContent = state.clientName.trim() || 'Valued Homeowner';
+        els.displayPropertyLabel.textContent = state.propertyLabel.trim() || 'Primary Residence';
+        els.displayRemainingTenure.textContent = `${model.remainingYears} Years`;
+        els.displayAgentName.textContent = state.agentName.trim() || 'Wealth & Risk Advisor';
+        els.displayAgencyName.textContent = state.agencyName.trim() || 'Private Wealth Advisory';
+
+        // Summary Strip
+        els.summaryPurchasePrice.textContent = formatRM(model.price);
+        els.summaryInitialLoan.textContent = formatRM(model.initialLoan);
+        els.summaryCurrentRate.textContent = `${model.currentRate.toFixed(2)}% p.a.`;
+        els.summaryStressedRate.textContent = `${model.stressedRate.toFixed(2)}% p.a. (${stressSign}${Number(state.oprStress).toFixed(2)}%)`;
+
+        // KPI Cards
+        const paidPct = model.initialLoan > 0
+          ? Math.max(0, ((model.initialLoan - model.currentBalance) / model.initialLoan) * 100)
+          : 0;
+        els.kpiCurrentBalance.textContent = formatRM(model.currentBalance);
+        els.kpiPrincipalPaidNote.textContent = `~${paidPct.toFixed(1)}% principal repaid over ${model.paidYears} yrs`;
+        els.kpiStressedInstallment.textContent = `${formatRM(model.stressedMonthlyInstallment)} / mo`;
+
+        els.kpiCiTarget.textContent = formatRM(model.ciTarget);
+        els.kpiCiFormulaNote.textContent = `${model.effectiveCiYears} yrs (${model.ciMonths} mos) × ${formatRM(model.stressedMonthlyInstallment)}/mo`;
+        els.kpiCiGap.textContent = model.netCiGap === 0 ? 'Fully Covered' : formatRM(model.netCiGap);
+
+        els.kpiDeathTarget.textContent = formatRM(model.deathTarget);
+        els.kpiDeathFormulaNote.textContent = state.coverageMode === 'accelerated'
+          ? `Projected balance after Year ${model.effectiveCiYears}`
+          : '100% current balance (Standalone)';
+        els.kpiDeathGap.textContent = model.netDeathGap === 0 ? 'Fully Covered' : formatRM(model.netDeathGap);
+
+        // Narrative Callout
+        const remainingAfterCiYears = Math.max(0, model.remainingYears - model.effectiveCiYears);
+        if (state.coverageMode === 'accelerated') {
+          els.strategyNarrative.innerHTML = `
+            If a Critical Illness strikes today, <strong class="text-emerald-800">${formatRM(model.ciTarget)}</strong> funds <strong>${model.effectiveCiYears} years</strong> of mortgage installments (stress-tested at <strong>${model.stressedRate.toFixed(2)}% p.a.</strong>) so you can recover without financial pressure. For the remaining <strong>${remainingAfterCiYears} years</strong> of tenure, <strong class="text-indigo-800">${formatRM(model.deathTarget)}</strong> settles the projected loan balance in full if Death/TPD occurs.
+          `;
+        } else {
+          els.strategyNarrative.innerHTML = `
+            Under a <strong>Standalone Structure</strong>, <strong class="text-emerald-800">${formatRM(model.ciTarget)}</strong> provides a dedicated <strong>${model.effectiveCiYears}-year</strong> installment recovery fund upon Critical Illness, while <strong class="text-indigo-800">${formatRM(model.deathTarget)}</strong> covers 100% of today's outstanding mortgage balance independently.
+          `;
+        }
+
+        // Chart & Table
+        els.chartRemainingYearsText.textContent = model.remainingYears;
+        els.tableStressRateLabel.textContent = `${model.stressedRate.toFixed(2)}% p.a.`;
+        renderTimelineChart(model);
+        renderMilestoneTable(model);
+      }
+
+      // Event Bindings
+      function bindEvents() {
+        // Set Report Date
+        const now = new Date();
+        els.displayReportDate.textContent = now.toLocaleDateString('en-MY', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+
+        // Numeric & Text Inputs
+        els.purchasePrice.addEventListener('input', (e) => {
+          state.purchasePrice = parseFloat(e.target.value) || 0;
+          updateUI();
+        });
+
+        els.downPaymentValue.addEventListener('input', (e) => {
+          state.downPaymentValue = parseFloat(e.target.value) || 0;
+          updateUI();
+        });
+
+        // Down Payment Mode Toggle (% vs RM)
+        els.dpModePct.addEventListener('click', () => {
+          if (state.downPaymentMode === 'pct') return;
+          const pct = state.purchasePrice > 0
+            ? Math.round((state.downPaymentValue / state.purchasePrice) * 100)
+            : 10;
+          state.downPaymentMode = 'pct';
+          state.downPaymentValue = pct;
+          els.downPaymentValue.value = pct;
+          els.dpPrefix.classList.add('hidden');
+          els.dpSuffix.classList.remove('hidden');
+          els.downPaymentValue.classList.remove('pl-11');
+          els.downPaymentValue.classList.add('px-3.5');
+          els.dpModePct.className = 'px-2.5 py-0.5 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition';
+          els.dpModeRm.className = 'px-2.5 py-0.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition';
+          updateUI();
+        });
+
+        els.dpModeRm.addEventListener('click', () => {
+          if (state.downPaymentMode === 'rm') return;
+          const rm = Math.round(state.purchasePrice * (state.downPaymentValue / 100));
+          state.downPaymentMode = 'rm';
+          state.downPaymentValue = rm;
+          els.downPaymentValue.value = rm;
+          els.dpPrefix.classList.remove('hidden');
+          els.dpSuffix.classList.add('hidden');
+          els.downPaymentValue.classList.remove('px-3.5');
+          els.downPaymentValue.classList.add('pl-11');
+          els.dpModeRm.className = 'px-2.5 py-0.5 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition';
+          els.dpModePct.className = 'px-2.5 py-0.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition';
+          updateUI();
+        });
+
+        els.financedAddon.addEventListener('input', (e) => {
+          state.financedAddon = parseFloat(e.target.value) || 0;
+          updateUI();
+        });
+
+        els.monthlyInstallment.addEventListener('input', (e) => {
+          state.monthlyInstallment = parseFloat(e.target.value) || 0;
+          updateUI();
+        });
+
+        els.originalTenure.addEventListener('input', (e) => {
+          state.originalTenure = parseInt(e.target.value, 10) || 35;
+          updateUI();
+        });
+
+        els.yearsPaid.addEventListener('input', (e) => {
+          state.yearsPaid = parseInt(e.target.value, 10) || 0;
+          updateUI();
+        });
+
+        // SBR & Spread Controls
+        els.baseSbr.addEventListener('input', (e) => {
+          state.baseSbr = parseFloat(e.target.value) || 0;
+          updateUI();
+        });
+
+        els.bankSpread.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value) || 0;
+          state.bankSpread = val;
+          els.bankSpreadSlider.value = Math.min(1.75, Math.max(0.80, val));
+          updateUI();
+        });
+
+        els.bankSpreadSlider.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value) || 0;
+          state.bankSpread = val;
+          els.bankSpread.value = val.toFixed(2);
+          updateUI();
+        });
+
+        document.querySelectorAll('.spread-preset').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const spread = parseFloat(btn.getAttribute('data-spread'));
+            state.bankSpread = spread;
+            els.bankSpread.value = spread.toFixed(2);
+            els.bankSpreadSlider.value = spread;
+            updateUI();
+          });
+        });
+
+        // Auto-Solve Rate from Client's Monthly Installment
+        els.autoSolveRateBtn.addEventListener('click', () => {
+          const model = computeModel();
+          const solvedRate = solveAnnualRateFromInstallment(
+            model.initialLoan,
+            model.origYears * 12,
+            model.clientStatedInstallment
+          );
+
+          if (solvedRate === null || solvedRate <= 0) {
+            showToast('Enter a valid loan amount and monthly installment first.');
+            return;
+          }
+
+          const impliedSpread = Math.max(0, solvedRate - state.baseSbr);
+          state.bankSpread = Number(impliedSpread.toFixed(2));
+          els.bankSpread.value = state.bankSpread.toFixed(2);
+          els.bankSpreadSlider.value = Math.min(1.75, Math.max(0.80, state.bankSpread));
+          updateUI();
+          showToast(`Solved effective rate: ${solvedRate.toFixed(2)}% p.a. (SBR ${state.baseSbr.toFixed(2)}% + Spread ${state.bankSpread.toFixed(2)}%)`);
+        });
+
+        // OPR Stress Controls
+        els.oprStressSlider.addEventListener('input', (e) => {
+          state.oprStress = parseFloat(e.target.value) || 0;
+          updateUI();
+        });
+
+        document.querySelectorAll('.opr-scenario-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const stress = parseFloat(btn.getAttribute('data-stress'));
+            state.oprStress = stress;
+            els.oprStressSlider.value = stress;
+            updateUI();
+          });
+        });
+
+        // Protection Strategy Controls
+        els.ciYearsSlider.addEventListener('input', (e) => {
+          state.ciYears = parseInt(e.target.value, 10) || 5;
+          updateUI();
+        });
+
+        els.modeAcceleratedBtn.addEventListener('click', () => {
+          state.coverageMode = 'accelerated';
+          els.modeAcceleratedBtn.className = 'p-2.5 rounded-xl border-2 border-emerald-500 bg-emerald-50/60 text-left transition';
+          els.modeStandaloneBtn.className = 'p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-slate-100 text-left transition';
+          updateUI();
+        });
+
+        els.modeStandaloneBtn.addEventListener('click', () => {
+          state.coverageMode = 'standalone';
+          els.modeStandaloneBtn.className = 'p-2.5 rounded-xl border-2 border-indigo-500 bg-indigo-50/60 text-left transition';
+          els.modeAcceleratedBtn.className = 'p-2.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-slate-100 text-left transition';
+          updateUI();
+        });
+
+        els.existingDeathCover.addEventListener('input', (e) => {
+          state.existingDeathCover = parseFloat(e.target.value) || 0;
+          updateUI();
+        });
+
+        els.existingCiCover.addEventListener('input', (e) => {
+          state.existingCiCover = parseFloat(e.target.value) || 0;
+          updateUI();
+        });
+
+        // Branding Inputs
+        els.clientName.addEventListener('input', (e) => {
+          state.clientName = e.target.value;
+          updateUI();
+        });
+        els.propertyLabel.addEventListener('input', (e) => {
+          state.propertyLabel = e.target.value;
+          updateUI();
+        });
+        els.agentName.addEventListener('input', (e) => {
+          state.agentName = e.target.value;
+          updateUI();
+        });
+        els.agencyName.addEventListener('input', (e) => {
+          state.agencyName = e.target.value;
+          updateUI();
+        });
+
+        // Presentation View Toggle (Full Screen Client View)
+        els.toggleClientModeBtn.addEventListener('click', () => {
+          state.clientPresentationOnly = !state.clientPresentationOnly;
+          if (state.clientPresentationOnly) {
+            els.inputPanel.classList.add('hidden');
+            els.presentationPanel.classList.remove('lg:col-span-7');
+            els.presentationPanel.classList.add('lg:col-span-12', 'max-w-4xl', 'mx-auto', 'w-full');
+            els.clientModeLabel.textContent = 'Edit Inputs';
+          } else {
+            els.inputPanel.classList.remove('hidden');
+            els.presentationPanel.classList.add('lg:col-span-7');
+            els.presentationPanel.classList.remove('lg:col-span-12', 'max-w-4xl', 'mx-auto', 'w-full');
+            els.clientModeLabel.textContent = 'Presentation View';
+          }
+        });
+
+        // Print / PDF Export
+        els.printReportBtn.addEventListener('click', () => {
+          window.print();
+        });
+
+        // Reset Button
+        els.resetDefaultsBtn.addEventListener('click', () => {
+          state.purchasePrice = 600000;
+          state.downPaymentMode = 'pct';
+          state.downPaymentValue = 10;
+          state.financedAddon = 0;
+          state.monthlyInstallment = 2365;
+          state.originalTenure = 35;
+          state.yearsPaid = 5;
+          state.baseSbr = 2.75;
+          state.bankSpread = 1.15;
+          state.oprStress = 0.50;
+          state.ciYears = 5;
+          state.coverageMode = 'accelerated';
+          state.existingDeathCover = 0;
+          state.existingCiCover = 0;
+
+          els.purchasePrice.value = 600000;
+          els.downPaymentValue.value = 10;
+          els.dpPrefix.classList.add('hidden');
+          els.dpSuffix.classList.remove('hidden');
+          els.downPaymentValue.classList.remove('pl-11');
+          els.downPaymentValue.classList.add('px-3.5');
+          els.dpModePct.className = 'px-2.5 py-0.5 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-sm transition';
+          els.dpModeRm.className = 'px-2.5 py-0.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition';
+
+          els.financedAddon.value = 0;
+          els.monthlyInstallment.value = 2365;
+          els.originalTenure.value = 35;
+          els.yearsPaid.value = 5;
+          els.baseSbr.value = 2.75;
+          els.bankSpread.value = 1.15;
+          els.bankSpreadSlider.value = 1.15;
+          els.oprStressSlider.value = 0.50;
+          els.ciYearsSlider.value = 5;
+          els.existingDeathCover.value = 0;
+          els.existingCiCover.value = 0;
+          els.modeAcceleratedBtn.click();
+
+          updateUI();
+          showToast('Reset to standard Malaysian mortgage baseline.');
+        });
+      }
+
+      // Initialize App
+      bindEvents();
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
